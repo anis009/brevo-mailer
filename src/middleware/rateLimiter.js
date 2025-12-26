@@ -1,0 +1,10 @@
+const rateLimit = require("express-rate-limit");
+const config = require("../config/env");
+
+const limiter = rateLimit({
+  windowMs: config.rateLimit.windowMs,
+  max: config.rateLimit.max,
+  message: "Too many requests from this IP, please try again later.",
+});
+
+module.exports = limiter;

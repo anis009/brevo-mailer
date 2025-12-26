@@ -1,0 +1,9 @@
+const app = require("./app");
+const config = require("./config/env");
+
+const PORT = config.port;
+
+app.listen(PORT, () => {
+  console.log(`🚀 Server running on http://localhost:${PORT}`);
+  console.log(`📧 Brevo Mailer API ready to send emails`);
+});
